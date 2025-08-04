@@ -1,0 +1,18 @@
+services:
+  ocr_api:
+    build: .  # build from the Dockerfile in current directory
+    image: olmocr-ocr-service:latest
+    ports:
+      - "8000:8000"
+    environment:
+      # Pass the API key to container (match this with what clients will use)
+      - API_KEY=supersecretkey123
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: ["gpu"]
+    # Alternatively, for non-swarm, you can use the older runtime flag:
+    # runtime: nvidia
